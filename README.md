@@ -116,7 +116,7 @@ Turns out precision, rhythm, and patience transfer pretty well to debugging prod
 ---
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,100:203A43&height=120&section=footer" width="100%" alt="Footer banner"/>
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=satabdirath&theme=tokyo-night&hide_border=true" width="95%" alt="GitHub contribution graph"/>
 </p>
 
 <p align="center">
