@@ -1,0 +1,44 @@
+name: Update Profile Cards
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "profile/**"
+
+permissions:
+  contents: write
+
+jobs:
+  render-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install fonttools pillow
+
+      - name: Render SVG profile cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python profile/render.py
+
+      - name: Commit profile/cards if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/cards
+          if ! git diff --cached --quiet -- profile/cards; then
+            git commit -m "chore: refresh animated profile SVG cards"
+            git push
+          else
+            echo "No changes in profile/cards"
+          fi

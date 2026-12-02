@@ -1,134 +1,78 @@
- <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,100:203A43&height=200&section=header&text=Satabdi%20Rath&fontSize=45&fontColor=ffffff&animation=fadeIn" width="100%" alt="Header banner"/>
-</p>
-
-<h3 align="center">Backend-Focused Software Developer — Systems, APIs & GenAI</h3>
-
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Backend+Developer;PHP+%7C+Laravel+%7C+MySQL;Python+%7C+FastAPI+%7C+GenAI;Building+Systems+That+Solve+Real+Problems" alt="Typing SVG"/>
-</p>
-
-<p align="center">
-  <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="120" alt="Waving animation"/>
+  <img src="profile/cards/header.svg" width="100%" alt="Satabdi Rath Header"/>
 </p>
 
 <p align="center">
   <a href="https://github.com/satabdirath">
-    <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github" />
-  </a>
-  <a href="https://medium.com/">
-    <img src="https://img.shields.io/badge/Medium-Read-black?style=for-the-badge&logo=medium" />
-  </a>
-  <a href="https://www.linkedin.com/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin" />
-  </a>
-  <a href="mailto:satabdirath2000@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail" />
+    <img src="https://komarev.com/ghpvc/?username=satabdirath&amp;color=FF8A3D&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" alt="Profile Views"/>
   </a>
 </p>
 
----
-
-### 🧭 A little about me
-
-I'm a **Backend-Focused Software Developer with 3+ years of experience** building ERP systems, APIs, and workflow automation.
-
-I specialize in **PHP, Laravel, MySQL, Python, and FastAPI**, and also work across **Node.js, React, and GenAI** to deliver complete, reliable applications from database to interface.
-
-<table align="center">
-<tr>
-<td align="center" width="160">
-🧩<br/>
-<b>What I do</b><br/>
-<sub>Build scalable backends & web apps</sub>
-</td>
-<td align="center" width="160">
-🔐<br/>
-<b>What I focus on</b><br/>
-<sub>Secure APIs, RBAC & automation</sub>
-</td>
-<td align="center" width="160">
-🚀<br/>
-<b>Building with</b><br/>
-<sub>Laravel, SQL, Python, FastAPI & GenAI</sub>
-</td>
-<td align="center" width="160">
-💃<br/>
-<b>Off duty</b><br/>
-<sub>Classical Odissi dancer</sub>
-</td>
-</tr>
-</table>
-
----
-
-### 🛠️ What I build with
-
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=php,laravel,mysql,python,fastapi,nodejs,express,react,js,html,css,git,github,vscode&perline=7" alt="Technology stack"/>
-</p>
-
----
-
-### 📊 GitHub in motion
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=satabdirath&show_icons=true&theme=tokyonight&hide_border=true" height="165" alt="GitHub statistics"/>
-  <img src="https://streak-stats.demolab.com?user=satabdirath&theme=tokyonight&hide_border=true" height="165" alt="GitHub streak"/>
+  <img src="profile/cards/about.svg" width="100%" alt="About Satabdi Rath"/>
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=satabdirath&theme=tokyo-night&hide_border=true" width="95%" alt="GitHub contribution graph"/>
-</p>
-
----
-
-### 💼 What I focus on
-
-- **Backend architecture** — designing relational databases (MySQL) and clean APIs in Laravel, FastAPI, and Node.js.
-- **Access & security** — building role-based permission systems (RBAC) so every user only sees what they should.
-- **Workflow automation** — turning multi-step manual ERP processes into fast, automated pipelines.
-- **GenAI integrations** — using Python, FastAPI, and LLM APIs (OpenAI/Gemini) to add intelligent features to web applications.
-- **Dashboards & reporting** — pairing React frontends with structured backend data for decision-makers.
-
----
-
-### ✍️ I also write
-
-I occasionally turn what I learn on the job into articles — covering backend architecture, APIs, and practical GenAI integration in web apps.
-
-**7,000+ reads and counting on Medium.**
-
----
-
-### 🎭 Off the keyboard
-
-Before backend architecture, there was **Odissi**.
-
-I'm a trained classical dancer and once performed at the **World Culture Festival 2016** in New Delhi, sharing a stage with artists from 150+ countries.
-
-Turns out precision, rhythm, and patience transfer pretty well to debugging production issues.
-
-<p align="center">
-  <img src="https://media.giphy.com/media/vFKqnCdLPNOKc/giphy.gif" width="150" alt="Dance animation"/>
-</p>
-
----
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=satabdirath&theme=tokyo-night&hide_border=true" width="95%" alt="GitHub contribution graph"/>
+  <img src="profile/cards/tech-stack.svg" width="100%" alt="Tech Stack"/>
 </p>
 
 <p align="center">
-  📍 Chennai, India &nbsp;|&nbsp; 📧 satabdirath2000@gmail.com
+  <img src="profile/cards/stats.svg" width="49%" alt="GitHub Stats"/>
+  <img src="profile/cards/languages.svg" width="49%" alt="Most Used Languages"/>
 </p>
 
 <p align="center">
-  <b>Building systems. Exploring AI. Creating impact.</b>
+  <img src="profile/cards/streak.svg" width="100%" alt="GitHub Streak"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/satabdirath">
-    <img src="https://img.shields.io/badge/Visit%20My%20GitHub-181717?style=flat-square&logo=github" />
+  <img src="profile/cards/tetris.svg" width="100%" alt="Contribution Tetris"/>
+</p>
+
+<p align="center">
+  <img src="profile/cards/activity.svg" width="100%" alt="Contribution Activity"/>
+</p>
+
+<p align="center">
+  <img src="profile/cards/trophies.svg" width="100%" alt="Trophy Cabinet"/>
+</p>
+
+<p align="center">
+  <img src="profile/cards/achievements.svg" width="100%" alt="GitHub Achievements"/>
+</p>
+
+<p align="center">
+  <img src="profile/cards/competitive.svg" width="100%" alt="Competitive Programming"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/satabdirath/laundry_management_system">
+    <img src="profile/cards/project-1.svg" width="49%" alt="laundry_management_system"/>
   </a>
+  <a href="https://github.com/satabdirath/NGO-webiste-with-stripe-payment">
+    <img src="profile/cards/project-2.svg" width="49%" alt="NGO-webiste-with-stripe-payment"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/satabdirath/movie-discovery">
+    <img src="profile/cards/project-3.svg" width="49%" alt="movie-discovery"/>
+  </a>
+  <a href="https://github.com/satabdirath/contact_manager">
+    <img src="profile/cards/project-4.svg" width="49%" alt="contact_manager"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/satabdirath"><img src="profile/cards/link-github.svg" width="13.4%" alt="GitHub"/></a>
+  <a href="mailto:satabdirath2000@gmail.com"><img src="profile/cards/link-gmail.svg" width="13.4%" alt="Email"/></a>
+  <a href="https://www.linkedin.com/in/satabdirath"><img src="profile/cards/link-linkedin.svg" width="13.4%" alt="LinkedIn"/></a>
+  <a href="https://leetcode.com/u/satabdirath/"><img src="profile/cards/link-leetcode.svg" width="13.4%" alt="LeetCode"/></a>
+  <a href="https://www.codechef.com/users/satabdirath"><img src="profile/cards/link-codechef.svg" width="13.4%" alt="CodeChef"/></a>
+  <a href="https://www.geeksforgeeks.org/user/satabdirath/"><img src="profile/cards/link-geeksforgeeks.svg" width="13.4%" alt="GeeksforGeeks"/></a>
+  <a href="https://www.hackerrank.com/profile/satabdirath"><img src="profile/cards/link-hackerrank.svg" width="13.4%" alt="HackerRank"/></a>
+</p>
+
+<p align="center">
+  <img src="profile/cards/footer.svg" width="100%" alt="Footer"/>
 </p>
