@@ -47,7 +47,7 @@ PROFILE: dict[str, Any] = {
     "name": "Satabdi Rath",
     "company": "IN22LABS",
     "location": "Chennai, India",
-    "college": "B.Tech Computer Science & Engineering · 2018–2022",
+    "college": "B.Tech · 2022",
     "learning": "GenAI, LLM Agents & Cloud Architecture",
     "status": "Building @ IN22LABS",
     "roles": [
@@ -58,7 +58,7 @@ PROFILE: dict[str, Any] = {
     ],
     "about_chat": [
         ("q", "Who's behind @satabdirath?"),
-        ("a", "Backend-focused dev at IN22LABS — 3+ yrs building ERP & workflow systems."),
+        ("a", "Backend-focused dev with 3+ yrs building scalable ERP, APIs & workflow systems."),
         ("q", "What's your daily stack?"),
         ("a", "PHP, Laravel & MySQL at the core — plus Python, FastAPI, Node & React."),
         ("q", "What are you learning next?"),
@@ -1247,132 +1247,111 @@ def render_about(data: dict[str, Any], fonts: FontBank) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Card 3: Tech Stack (36 tools on 3 tilted 3D rings)
+# Card 3: Tech Stack (36 tools in 3-column bento showcase with visible logos)
 # ---------------------------------------------------------------------------
 def render_tech_stack(fonts: FontBank, icons: dict[str, Any]) -> str:
-    card = SvgCard(1280, 500, fonts)
+    card = SvgCard(1280, 520, fonts)
 
-    # Glossy cream 3D sphere gradient + shadow + specular highlight
+    short_names = {
+        "nodedotjs": "Node.js",
+        "nextdotjs": "Next.js",
+        "tailwindcss": "Tailwind",
+        "googlecloud": "GCP",
+        "githubactions": "Actions",
+        "googlegemini": "Gemini",
+        "postgresql": "Postgres",
+        "javascript": "JavaScript",
+        "typescript": "TypeScript",
+        "kubernetes": "K8s",
+    }
+
     card.defs.append(
         '<radialGradient id="cream-ball" cx="34%" cy="28%" r="68%">'
         '<stop offset="0%" stop-color="#FFFFFF"/>'
-        '<stop offset="48%" stop-color="#EFE9DF"/>'
-        '<stop offset="82%" stop-color="#CFC6B8"/>'
+        '<stop offset="52%" stop-color="#F2ECE2"/>'
+        '<stop offset="86%" stop-color="#D7CEC0"/>'
         '<stop offset="100%" stop-color="#B7AD9E"/>'
         '</radialGradient>'
+        '<linearGradient id="panel-shine" x1="0%" y1="0%" x2="100%" y2="0%">'
+        '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>'
+        '<stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>'
+        '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
+        '</linearGradient>'
         '<filter id="ball-shadow" x="-30%" y="-30%" width="160%" height="170%">'
-        '<feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/>'
+        '<feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.5"/>'
         '</filter>'
     )
 
+    if not STATIC_MODE:
+        card.styles.append(
+            "@keyframes techFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}"
+            "@keyframes panelSweep{0%,62%{transform:translateX(-260px) skewX(-18deg);}95%,100%{transform:translateX(520px) skewX(-18deg);}}"
+            ".t-med{animation:techFloat 3.8s ease-in-out infinite;}"
+            ".p-sweep{animation:panelSweep 7.5s ease-in-out infinite;}"
+        )
+
     card.body.append(
-        card.text(36, 44, "TECH STACK", "bricolage-800", 24, "#F3EEE6")
-        + card.text(36, 66, "36 tools · 3 tilted 3D orbital rings", "mono-400", 12, "#A29C94")
+        card.text(36, 42, "TECH STACK", "bricolage-800", 24, "#F3EEE6")
+        + card.text(36, 64, "36 tools · Backend, Frontend, Cloud & AI", "mono-400", 12, "#A29C94")
     )
 
-    ring_centers = [(226.0, 294.0, 156.0, 54.0), (640.0, 294.0, 164.0, 56.0), (1054.0, 294.0, 156.0, 54.0)]
-    steps = 48
-    dur = "24s"
+    pw, ph, gap = 388.0, 404.0, 22.0
+    x0, y0 = 36.0, 86.0
 
-    for r_idx, ring in enumerate(PROFILE["tech_rings"]):
-        cx, cy, rx, ry = ring_centers[r_idx]
-        tilt = math.radians(ring["tilt_deg"])
-        cos_t, sin_t = math.cos(tilt), math.sin(tilt)
-        r_col = ring["color"]
-        direction = ring["direction"]
+    for p_idx, group in enumerate(PROFILE["tech_rings"]):
+        px = x0 + p_idx * (pw + gap)
+        g_col = group["color"]
+        clip_id = f"tech-p-clip-{p_idx}"
+        card.defs.append(f'<clipPath id="{clip_id}"><rect x="{px:.1f}" y="{y0}" width="{pw}" height="{ph}" rx="16"/></clipPath>')
 
-        # Title above each ring in small colored mono text
-        card.body.append(card.text(cx, 122, ring["title"], "mono-400", 13, r_col, anchor="middle"))
+        shine_el = (
+            f'<rect class="p-sweep anim-only" x="{px:.1f}" y="{y0}" width="110" height="{ph}" '
+            f'fill="url(#panel-shine)" style="animation-delay:{p_idx * 1.1:.1f}s"/>'
+            if not STATIC_MODE else ""
+        )
 
-        # Back half of orbit path (theta in pi..2pi -> sin <= 0)
-        back_pts = []
-        front_pts = []
-        for k in range(25):
-            th_b = math.pi + (k / 24.0) * math.pi
-            lx, ly = rx * math.cos(th_b), ry * math.sin(th_b)
-            back_pts.append(f"{cx + lx * cos_t - ly * sin_t:.1f},{cy + lx * sin_t + ly * cos_t:.1f}")
-            th_f = (k / 24.0) * math.pi
-            fx, fy = rx * math.cos(th_f), ry * math.sin(th_f)
-            front_pts.append(f"{cx + fx * cos_t - fy * sin_t:.1f},{cy + fx * sin_t + fy * cos_t:.1f}")
+        # Panel frame + top colored accent bar + title
+        card.body.append(
+            f'<g clip-path="url(#{clip_id})">'
+            f'<rect x="{px:.1f}" y="{y0}" width="{pw}" height="{ph}" rx="16" fill="#14161A"/>'
+            f'<rect x="{px:.1f}" y="{y0}" width="{pw}" height="4" fill="{g_col}"/>'
+            + shine_el
+            + "</g>"
+            + f'<rect x="{px:.1f}" y="{y0}" width="{pw}" height="{ph}" rx="16" stroke="#26292E" stroke-width="1.3" fill="none"/>'
+            + f'<circle cx="{px + 22:.1f}" cy="{y0 + 30}" r="4.5" fill="{g_col}"/>'
+            + card.text(px + 34, y0 + 34.5, group["title"], "mono-400", 12.5, g_col)
+            + f'<rect x="{px + pw - 52:.1f}" y="{y0 + 18}" width="34" height="22" rx="11" fill="{g_col}" fill-opacity="0.14"/>'
+            + card.text(px + pw - 35, y0 + 33, str(len(group["tools"])), "mono-400", 11, g_col, anchor="middle")
+            + f'<line x1="{px + 18:.1f}" y1="{y0 + 50}" x2="{px + pw - 18:.1f}" y2="{y0 + 50}" stroke="#22252B" stroke-width="1"/>'
+        )
 
-        back_items: list[str] = []
-        front_items: list[str] = []
-        tools = ring["tools"]
-        n_tools = len(tools)
+        # 3 columns x 4 rows inside each panel
+        cols, rows = 3, 4
+        cell_w = (pw - 36.0) / cols
+        cell_h = 84.0
+        gx0 = px + 18.0 + cell_w / 2.0
+        gy0 = y0 + 92.0
 
-        for i, slug in enumerate(tools):
+        for idx, slug in enumerate(group["tools"]):
+            c = idx % cols
+            r = idx // cols
+            cx_t = gx0 + c * cell_w
+            cy_t = gy0 + r * cell_h
             ic = icons[slug]
             logo_col = darken_for_cream(ic["hex"])
-            th0 = (i / n_tools) * math.tau
+            lbl = short_names.get(slug, ic["title"])
+            flt_cls = "t-med" if not STATIC_MODE else ""
+            delay = f"animation-delay:{((c + r + p_idx) % 6) * 0.35:.2f}s" if not STATIC_MODE else ""
 
-            # Precompute 48 keyframes around tilted ellipse
-            tx_vals, sc_vals, op_back, op_front = [], [], [], []
-            for s in range(steps + 1):
-                th = th0 + direction * (s / steps) * math.tau
-                lx = rx * math.cos(th)
-                ly = ry * math.sin(th)
-                px = cx + lx * cos_t - ly * sin_t
-                py = cy + lx * sin_t + ly * cos_t
-                depth = math.sin(th)  # -1 = far back, +1 = closest front
-                scale = 0.72 + (depth + 1.0) * 0.24  # 0.72 .. 1.20
-                vis_op = 0.42 + (depth + 1.0) * 0.29  # 0.42 .. 1.00
-                tx_vals.append(f"{px:.1f},{py:.1f}")
-                sc_vals.append(f"{scale:.3f}")
-                if depth < 0:
-                    op_back.append(f"{vis_op:.2f}")
-                    op_front.append("0")
-                else:
-                    op_back.append("0")
-                    op_front.append(f"{vis_op:.2f}")
-
-            ball_core = (
-                f'<circle cx="0" cy="0" r="19" fill="url(#cream-ball)" stroke="#9D9386" stroke-width="0.9" filter="url(#ball-shadow)"/>'
-                f'<circle cx="0" cy="0" r="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>'
-                f'<ellipse cx="-6" cy="-8" rx="6.5" ry="3.4" transform="rotate(-24 -6 -8)" fill="#FFFFFF" opacity="0.68"/>'
-                f'<g transform="translate(-9.5,-9.5) scale(0.79)"><path d="{ic["path"]}" fill="{logo_col}"/></g>'
+            card.body.append(
+                f'<g class="{flt_cls}" style="{delay}">'
+                f'<circle cx="{cx_t:.1f}" cy="{cy_t:.1f}" r="24" fill="url(#cream-ball)" stroke="{g_col}" stroke-opacity="0.45" stroke-width="1.3" filter="url(#ball-shadow)"/>'
+                f'<ellipse cx="{cx_t - 7:.1f}" cy="{cy_t - 10:.1f}" rx="8" ry="4" transform="rotate(-24 {cx_t - 7:.1f} {cy_t - 10:.1f})" fill="#FFFFFF" opacity="0.65"/>'
+                f'<g transform="translate({cx_t - 12:.1f},{cy_t - 12:.1f}) scale(1.0)"><path d="{ic["path"]}" fill="{logo_col}"/></g>'
+                + "</g>"
+                + card.text(cx_t, cy_t + 39, lbl, "bricolage-500", 11.5, "#F3EEE6", anchor="middle")
             )
 
-            if STATIC_MODE:
-                px0, py0 = tx_vals[0].split(",")
-                sc0 = float(sc_vals[0])
-                is_front = float(op_front[0]) > 0
-                op0 = op_front[0] if is_front else op_back[0]
-                el = f'<g transform="translate({px0},{py0}) scale({sc0:.3f})" opacity="{op0}">{ball_core}</g>'
-                (front_items if is_front else back_items).append(el)
-            else:
-                for is_front_layer, op_list, target_list in [
-                    (False, op_back, back_items),
-                    (True, op_front, front_items),
-                ]:
-                    anim_t = f'<animateTransform attributeName="transform" type="translate" dur="{dur}" repeatCount="indefinite" values="{";".join(tx_vals)}"/>'
-                    anim_s = f'<animateTransform attributeName="transform" type="scale" dur="{dur}" repeatCount="indefinite" values="{";".join(sc_vals)}"/>'
-                    anim_o = f'<animate attributeName="opacity" dur="{dur}" repeatCount="indefinite" values="{";".join(op_list)}"/>'
-                    target_list.append(
-                        f'<g>{anim_t}<g>{anim_s}<g>{anim_o}{ball_core}</g></g></g>'
-                    )
-
-        # Draw order for true 3D depth:
-        # 1. Rear orbit arc -> 2. Back-half balls -> 3. Central core plane -> 4. Front orbit arc -> 5. Front-half balls
-        card.body.append(
-            f'<polyline points="{" ".join(back_pts)}" fill="none" stroke="{r_col}" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="4 5"/>'
-        )
-        card.body.extend(back_items)
-        card.body.append(
-            f'<g>'
-            f'<circle cx="{cx}" cy="{cy}" r="36" fill="#16181C" stroke="{r_col}" stroke-opacity="0.45" stroke-width="1.6"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="26" fill="{r_col}" fill-opacity="0.12"/>'
-            + card.text(cx, cy + 5, str(n_tools), "bricolage-800", 20, r_col, anchor="middle")
-            + "</g>"
-        )
-        card.body.append(
-            f'<polyline points="{" ".join(front_pts)}" fill="none" stroke="{r_col}" stroke-opacity="0.55" stroke-width="1.8"/>'
-        )
-        card.body.extend(front_items)
-
-    # Bottom footer hint
-    card.body.append(
-        card.text(640, 474, "12 Backend & Data  ·  12 Frontend & Core  ·  12 Cloud, AI & DevOps", "mono-400", 11.5, "#A29C94", anchor="middle")
-    )
     return card.to_xml()
 
 
@@ -2406,9 +2385,6 @@ def main() -> None:
         "competitive.svg": render_competitive(fonts, icons),
         "footer.svg": render_footer(fonts),
     }
-
-    for i, proj in enumerate(PROFILE["projects"], start=1):
-        outputs[f"project-{i}.svg"] = render_project_card(proj, i - 1, fonts, icons)
 
     for i, link in enumerate(PROFILE["links"], start=1):
         slug = link["slug"]

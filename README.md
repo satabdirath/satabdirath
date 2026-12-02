@@ -3,9 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/satabdirath">
-    <img src="https://komarev.com/ghpvc/?username=satabdirath&amp;color=FF8A3D&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" alt="Profile Views"/>
-  </a>
+  <a href="https://github.com/satabdirath"><img src="https://komarev.com/ghpvc/?username=satabdirath&amp;color=FF8A3D&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" alt="Profile Views"/></a>
 </p>
 
 <p align="center">
@@ -46,31 +44,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/satabdirath/laundry_management_system">
-    <img src="profile/cards/project-1.svg" width="49%" alt="laundry_management_system"/>
-  </a>
-  <a href="https://github.com/satabdirath/NGO-webiste-with-stripe-payment">
-    <img src="profile/cards/project-2.svg" width="49%" alt="NGO-webiste-with-stripe-payment"/>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/satabdirath/movie-discovery">
-    <img src="profile/cards/project-3.svg" width="49%" alt="movie-discovery"/>
-  </a>
-  <a href="https://github.com/satabdirath/contact_manager">
-    <img src="profile/cards/project-4.svg" width="49%" alt="contact_manager"/>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/satabdirath"><img src="profile/cards/link-github.svg" width="13.4%" alt="GitHub"/></a>
-  <a href="mailto:satabdirath2000@gmail.com"><img src="profile/cards/link-gmail.svg" width="13.4%" alt="Email"/></a>
-  <a href="https://www.linkedin.com/in/satabdirath"><img src="profile/cards/link-linkedin.svg" width="13.4%" alt="LinkedIn"/></a>
-  <a href="https://leetcode.com/u/satabdirath/"><img src="profile/cards/link-leetcode.svg" width="13.4%" alt="LeetCode"/></a>
-  <a href="https://www.codechef.com/users/satabdirath"><img src="profile/cards/link-codechef.svg" width="13.4%" alt="CodeChef"/></a>
-  <a href="https://www.geeksforgeeks.org/user/satabdirath/"><img src="profile/cards/link-geeksforgeeks.svg" width="13.4%" alt="GeeksforGeeks"/></a>
-  <a href="https://www.hackerrank.com/profile/satabdirath"><img src="profile/cards/link-hackerrank.svg" width="13.4%" alt="HackerRank"/></a>
+  <a href="https://github.com/satabdirath"><img src="profile/cards/link-github.svg" width="13.4%" alt="GitHub"/></a><a href="mailto:satabdirath2000@gmail.com"><img src="profile/cards/link-gmail.svg" width="13.4%" alt="Email"/></a><a href="https://www.linkedin.com/in/satabdirath"><img src="profile/cards/link-linkedin.svg" width="13.4%" alt="LinkedIn"/></a><a href="https://leetcode.com/u/satabdirath/"><img src="profile/cards/link-leetcode.svg" width="13.4%" alt="LeetCode"/></a><a href="https://www.codechef.com/users/satabdirath"><img src="profile/cards/link-codechef.svg" width="13.4%" alt="CodeChef"/></a><a href="https://www.geeksforgeeks.org/user/satabdirath/"><img src="profile/cards/link-geeksforgeeks.svg" width="13.4%" alt="GeeksforGeeks"/></a><a href="https://www.hackerrank.com/profile/satabdirath"><img src="profile/cards/link-hackerrank.svg" width="13.4%" alt="HackerRank"/></a>
 </p>
 
 <p align="center">
